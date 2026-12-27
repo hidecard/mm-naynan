@@ -137,10 +137,12 @@ const RANK_TEXT = [
   'သင်ယူမှုနှင့် သတင်းအသစ် ရမည်။', 'လှုပ်ရှားမှုနှင့် ရှေ့သို့သွားမှု။',
   'နူးညံ့သော ဦးဆောင်မှုနှင့် ကြင်နာမှု။', 'အာဏာနှင့် ကျွမ်းကျင်မှု အထွတ်အထိပ်။',
 ];
-export interface TarotCard { name: string; mm: string; text: string; reversed: string }
+export interface TarotCard { name: string; mm: string; text: string; reversed: string; img: string }
+// Real Rider-Waite-Smith (1909, Pamela Colman Smith) card images, public domain via Wikimedia Commons.
+const SUIT_FILES = ['wands','cups','swords','pents'];
 export const TAROT: TarotCard[] = [
-  ...MAJOR.map(([name, mm, text]) => ({ name, mm, text, reversed: `ပြောင်းပြန် — ${text} သို့သော် နှောင့်နှေးမှု သို့မဟုတ် အတွင်းပိုင်း အတားအဆီး ရှိနိုင်သည်။ စိတ်ရှည်ပါ။` })),
-  ...SUITS.flatMap((s) => RANKS.map((r, i) => ({
+  ...MAJOR.map(([name, mm, text], i) => ({ name, mm, text, img: `/tarot/major-${String(i).padStart(2,'0')}.jpg`, reversed: `ပြောင်းပြန် — ${text} သို့သော် နှောင့်နှေးမှု သို့မဟုတ် အတွင်းပိုင်း အတားအဆီး ရှိနိုင်သည်။ စိတ်ရှည်ပါ။` })),
+  ...SUITS.flatMap((s, si) => RANKS.map((r, i) => ({ img: `/tarot/${SUIT_FILES[si]}-${String(i + 1).padStart(2, '0')}.jpg`,
     name: `${r} of ${s.name}`, mm: `${s.mm} ${RANK_MM[i]}`,
     text: `${s.theme} နယ်ပယ်တွင် ${RANK_TEXT[i]}`,
     reversed: `ပြောင်းပြန် — ${s.theme} တွင် ${RANK_TEXT[i]} သို့သော် အတားအဆီးရှိသဖြင့် ပြန်လည်စဉ်းစားပါ။`,

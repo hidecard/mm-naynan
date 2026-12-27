@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { apiAdminList, apiAdminAction } from './api';
+import { ShieldCheck } from 'lucide-react';
 
 export default function Admin() {
   const [pw, setPw] = useState(sessionStorage.getItem('nn-admin') ?? '');
@@ -20,7 +21,7 @@ export default function Admin() {
   const pending = stats.find((s: any) => s.status === 'pending');
   return (
     <div className="wrap">
-      <header className="top"><h1>🛠 Mm NayNan Admin</h1><p>Payment စီမံခန့်ခွဲမှု Dashboard</p></header>
+      <header className="top"><h1> Mm NayNan Admin</h1><p>Payment စီမံခန့်ခွဲမှု Dashboard</p></header>
       {!data ? (
         <div className="card"><h2>Admin Login</h2>
           <label>Admin Password</label>

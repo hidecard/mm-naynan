@@ -52,3 +52,29 @@ describe('content counts', () => {
   it('dreams 200+', () => expect(DREAMS.length).toBeGreaterThanOrEqual(200));
   it('reading deterministic', () => expect(reading(5, '2026-12-28', 'love')).toEqual(reading(5, '2026-12-28', 'love')));
 });
+
+import { astroDays, nakhat, planetaryPeriods, moonPhase, myanmarParts } from './astro';
+describe('real astro calculations', () => {
+  it('myanmar parts 1990-06-15 = 23 Nayon 1352', () => {
+    const p = myanmarParts('1990-06-15')!;
+    expect(p.year).toBe(1352); expect(p.month).toBe(3); expect(p.day).toBe(23);
+  });
+  it('nakhat by ME year mod 3', () => {
+    expect(nakhat(1352).name).toContain('လူ'); // 1352%3=2 human
+    expect(nakhat(1353).name).toContain('ဘီလူး');
+    expect(nakhat(1354).name).toContain('နတ်');
+  });
+  it('planetary periods total 108 starting birth planet', () => {
+    const pp = planetaryPeriods(5, '1990-06-15', new Date('2026-12-28'));
+    expect(pp.periods.reduce((a, x) => a + x.years, 0)).toBe(108);
+    expect(pp.periods[0].signId).toBe(5); // Venus first, 21y
+    expect(pp.current.signId).toBe(1); // age 36.5: Venus21+Sun6=27, then Moon 27-42
+  });
+  it('moon phase in range', () => {
+    const m = moonPhase(new Date('2026-12-28'));
+    expect(m.illum).toBeGreaterThanOrEqual(0); expect(m.illum).toBeLessThanOrEqual(100);
+  });
+  it('astro days returns nagahle always', () => {
+    expect(astroDays('2026-12-28').some((a) => a.name.includes('နဂါးခေါင်းလှည့်'))).toBe(true);
+  });
+});

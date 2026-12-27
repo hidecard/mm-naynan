@@ -7,11 +7,25 @@ import {
 } from './engine';
 import { KPAY_NUMBER, TELEGRAM, PRO_PRICE, deviceCode, apiSaveProfile, apiSubmitPayment, apiMyPayments, apiHealth } from './api';
 import Admin from './Admin';
+import { astroDays, nakhat, planetaryPeriods, moonPhase, myanmarParts, auspiciousReal } from './astro';
+import {
+  Home, Sparkles, Clover, Flame, Hash, Heart, Star, Layers, MoonStar, Crown, Lock as LockIcon, Camera,
+  Check, X, Palette, Compass, Gem, Flower2, Clock, Phone, Car, Building2, Baby, CalendarDays,
+  Cake, Sun, Moon, Send, ShieldCheck, ChevronRight, Menu,
+} from 'lucide-react';
+
+export const IMG = {
+  hero: '/hero.jpg',
+  bagan: '/bagan.jpg',
+  tarot: '/tarot/major-17.jpg',
+  sun: '/tarot/major-19.jpg',
+  moon: '/tarot/major-18.jpg',
+};
 
 const TABS = [
-  ['home', '🏠 ပင်မ'], ['horo', '🔮 ဟောစာတမ်း'], ['lucky', '🍀 Lucky'], ['trad', '🪔 မြန်မာရိုးရာ'],
-  ['num', '🔢 နံပါတ်ဗေဒင်'], ['compat', '💞 တိုက်ဆိုင်မှု'], ['zodiac', '♈ ရာသီခွင်'],
-  ['tarot', '🃏 တာရော့'], ['more', '💭 အိပ်မက်/အခြား'], ['pro', '⭐ Pro'],
+  ['home', 'ပင်မ', Home], ['horo', 'ဟောစာတမ်း', Sparkles], ['lucky', 'Lucky', Clover], ['trad', 'မြန်မာရိုးရာ', Flame],
+  ['num', 'နံပါတ်ဗေဒင်', Hash], ['compat', 'တိုက်ဆိုင်မှု', Heart], ['zodiac', 'ရာသီခွင်', Star],
+  ['tarot', 'တာရော့', Layers], ['more', 'အိပ်မက်/အခြား', MoonStar], ['pro', 'Pro', Crown],
 ] as const;
 
 function shareImage(title: string, lines: string[]) {
@@ -77,25 +91,45 @@ export default function App() {
   const saveProfile = () => {
     localStorage.setItem('nn-name', name); localStorage.setItem('nn-birth', birth); localStorage.setItem('nn-btime', btime);
     apiSaveProfile({ deviceCode: code, name, birthDate: birth, birthTime: btime, daySign: signId });
-    alert('Profile သိမ်းပြီးပါပြီ ✅ နောက်တစ်ခါဝင်ရင် Auto ပြပေးပါမယ်။');
+    alert('Profile သိမ်းပြီးပါပြီ။ နောက်တစ်ခါဝင်ရင် Auto ပြပေးပါမယ်။');
   };
   const goPro = () => setTab('pro');
   const Lock = ({ children, label }: { children: React.ReactNode; label: string }) =>
     isPro ? <>{children}</> : (
-      <div className="lock"><p>🔒 <b>{label}</b> သည် Pro feature ဖြစ်သည်။</p>
+      <div className="lock"><p><LockIcon size={18} /> <b>{label}</b> သည် Pro feature ဖြစ်သည်။</p>
         <button className="btn gold" onClick={goPro}>Pro ဝယ်ရန် — {PRO_PRICE.toLocaleString()} ကျပ် (Lifetime)</button></div>
     );
 
   return (
     <div className="wrap">
-      <header className="top">
-        <h1>🔮 <span className="grad">Mm NayNan</span></h1>
-        <p>နေ့နံ ဟောစာတမ်း • မဟာဘုတ် • နံပါတ်ဗေဒင် • တာရော့ {isPro && <span className="badge">PRO</span>}</p>
-        <p className="muted">{name ? `${name} — ` : ''}{sign.animal} • {sign.planet}</p>
-      </header>
-      <nav className="tabs">
-        {TABS.map(([id, label]) => <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>)}
+      <nav className="topnav">
+        <button className="brand" onClick={() => setTab('home')}><Sparkles size={22} /> Mm NayNan</button>
+        <div className="navlinks">
+          {TABS.map(([id, label, Icon]) => (
+            <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}><Icon size={17} /> {label}</button>
+          ))}
+        </div>
+        <button className="btn gold navpro" onClick={() => setTab('pro')}><Crown size={17} /> {isPro ? 'PRO' : 'Pro ဝယ်ရန်'}</button>
       </nav>
+
+      {tab === 'home' && (
+        <section className="hero">
+          <img className="heroimg" src={IMG.hero} alt="Shwedagon Pagoda at night, Yangon" />
+          <div className="herooverlay">
+            <p className="herokicker"><Sparkles size={16} /> မြန်မာရိုးရာ ဗေဒင်</p>
+            <h1>Mm NayNan</h1>
+            <p className="herosub">နေ့နံ ဟောစာတမ်း • မဟာဘုတ် • နံပါတ်ဗေဒင် • တိုက်ဆိုင်မှု • ရာသီခွင် • တာရော့</p>
+            <p className="herotoday">{sign.name} — ဒီနေ့ကံ Score <b>{daily.score}/100</b> • Lucky Number <b>{lucky.number}</b> • {lucky.color}</p>
+            <div className="herocta">
+              <button className="btn gold" onClick={() => setTab('horo')}>ဒီနေ့ဟောစာတမ်း ဖတ်ရန် <ChevronRight size={18} /></button>
+              <button className="btn ghost" onClick={() => setTab('tarot')}><Layers size={18} /> တာရော့ဆွဲရန်</button>
+            </div>
+            <div className="herostats">
+              <span><b>59</b> Feature</span><span><b>78</b> တာရော့ကတ်</span><span><b>220</b> အိပ်မက်စာလုံး</span><span><b>8</b> နေ့နံ</span>
+            </div>
+          </div>
+        </section>
+      )}
 
       {tab === 'home' && <>
         <div className="card">
@@ -121,25 +155,48 @@ export default function App() {
           <Score v={daily.score} />
           <p>{daily.text}</p>
           <div className="grid2">
-            <div><h3 className="good">✅ ဒီနေ့ လုပ်သင့်တာ</h3><p>{pick(['အရေးကြီးကိစ္စကို မနက်ပိုင်းတွင် စတင်ပါ။', 'မိတ်ဆွေဟောင်းထံ ဆက်သွယ်ပါ။', 'စုဆောင်းမှုအတွက် ငွေဖယ်ထားပါ။', 'ကုသိုလ်ကောင်းမှု ပြုပါ။'], signId + today + 'do')}</p></div>
-            <div><h3 className="bad">⛔ ဒီနေ့ မလုပ်သင့်တာ</h3><p>{pick(['စိတ်တိုပြီး ဆုံးဖြတ်ချက်မချပါနှင့်။', 'ငွေချေးငှားခြင်း ရှောင်ပါ။', 'အလျင်လိုပြီး လက်မှတ်မထိုးပါနှင့်။', 'ညဉ့်နက်အောင် မနေပါနှင့်။'], signId + today + 'dont')}</p></div>
+            <div><h3 className="good"> ဒီနေ့ လုပ်သင့်တာ</h3><p>{pick(['အရေးကြီးကိစ္စကို မနက်ပိုင်းတွင် စတင်ပါ။', 'မိတ်ဆွေဟောင်းထံ ဆက်သွယ်ပါ။', 'စုဆောင်းမှုအတွက် ငွေဖယ်ထားပါ။', 'ကုသိုလ်ကောင်းမှု ပြုပါ။'], signId + today + 'do')}</p></div>
+            <div><h3 className="bad"> ဒီနေ့ မလုပ်သင့်တာ</h3><p>{pick(['စိတ်တိုပြီး ဆုံးဖြတ်ချက်မချပါနှင့်။', 'ငွေချေးငှားခြင်း ရှောင်ပါ။', 'အလျင်လိုပြီး လက်မှတ်မထိုးပါနှင့်။', 'ညဉ့်နက်အောင် မနေပါနှင့်။'], signId + today + 'dont')}</p></div>
           </div>
-          <p>🍀 Lucky Number <b>{lucky.number}</b> • အရောင် <b>{lucky.color}</b> • အရပ် <b>{lucky.direction}</b></p>
+          <p> Lucky Number <b>{lucky.number}</b> • အရောင် <b>{lucky.color}</b> • အရပ် <b>{lucky.direction}</b></p>
           <button className="btn gold" onClick={() => shareImage(`${sign.name} — ဒီနေ့ဟောစာတမ်း`, [`ကံ Score: ${daily.score}/100`, daily.text, `Lucky Number: ${lucky.number} • ${lucky.color} • ${lucky.direction}`])}>
-            📸 ဟောစာတမ်းပုံ Download / Share
+            ဟောစာတမ်းပုံ Download / Share
           </button>
+        </div>
+
+        <div className="card">
+          <h2><CalendarDays size={20} /> ဒီနေ့ မြန်မာပြက္ခဒိန် အခါပေးရက်များ</h2>
+          <p>{myanmarDate(today)} • {moonPhase().name} • လအလင်း {moonPhase().illum}%</p>
+          {astroDays(today).map((a) => (
+            <p key={a.name} className={a.kind === 'good' ? 'good' : a.kind === 'bad' ? 'bad' : ''}>
+              <b>{a.name}</b> — {a.text}
+            </p>
+          ))}
+        </div>
+        <div className="featuregrid">
+          {[
+            ['trad', IMG.bagan, 'မဟာဘုတ် + ဂြိုဟ်စီး', 'မြန်မာသက္ကရာဇ် အတိအကျ တွက်ချက်မှု'],
+            ['tarot', IMG.tarot, 'တာရော့ ၇၈ ကတ်', 'Rider-Waite ပုံအစစ်ဖြင့် ဆွဲရန်'],
+            ['zodiac', IMG.sun, 'ရာသီခွင် ၁၂ ခု', 'နေ့စဉ်ဟောစာတမ်းနှင့် တိုက်ဆိုင်မှု'],
+            ['more', IMG.moon, 'အိပ်မက်အနက်ဖွင့်', 'စာလုံး ၂၂၀ ရှာဖွေရန်'],
+          ].map(([id, img, title, sub]) => (
+            <button key={id} className="featurecard" onClick={() => setTab(id)}>
+              <img src={img} alt={title} loading="lazy" />
+              <span className="featuretext"><b>{title}</b><small>{sub}</small></span>
+            </button>
+          ))}
         </div>
       </>}
 
       {tab === 'horo' && <Horo signId={signId} Lock={Lock} />}
       {tab === 'lucky' && (
-        <div className="card"><h2>🍀 Lucky Features — {sign.name}</h2>
+        <div className="card"><h2> Lucky Features — {sign.name}</h2>
           <div className="grid2">
-            <p>🔢 ဒီနေ့ကံကောင်းဂဏန်း<br /><span className="big">{lucky.number}</span><br /><span className="muted">နေ့နံဂဏန်းများ: {lucky.number2.join(', ')}</span></p>
-            <p>🎨 ဒီနေ့ကံကောင်းအရောင်<br /><span className="big">{lucky.color}</span><br /><span className="muted">နေ့နံအရောင်: {sign.color}</span></p>
-            <p>🧭 ဒီနေ့ကံကောင်းအရပ်<br /><span className="big">{lucky.direction}</span><br /><span className="muted">နေ့နံအရပ်: {sign.direction}</span></p>
-            <p>💎 ကံကောင်းကျောက်မျက်<br /><span className="big">{lucky.gem}</span><br /><span className="muted">နေ့နံကျောက်: {sign.gem}</span></p>
-            <p>🌸 ကံကောင်းပန်း<br /><span className="big">{lucky.flower}</span><br /><span className="muted">နေ့နံပန်း: {sign.flower}</span></p>
+            <p> ဒီနေ့ကံကောင်းဂဏန်း<br /><span className="big">{lucky.number}</span><br /><span className="muted">နေ့နံဂဏန်းများ: {lucky.number2.join(', ')}</span></p>
+            <p> ဒီနေ့ကံကောင်းအရောင်<br /><span className="big">{lucky.color}</span><br /><span className="muted">နေ့နံအရောင်: {sign.color}</span></p>
+            <p> ဒီနေ့ကံကောင်းအရပ်<br /><span className="big">{lucky.direction}</span><br /><span className="muted">နေ့နံအရပ်: {sign.direction}</span></p>
+            <p> ကံကောင်းကျောက်မျက်<br /><span className="big">{lucky.gem}</span><br /><span className="muted">နေ့နံကျောက်: {sign.gem}</span></p>
+            <p> ကံကောင်းပန်း<br /><span className="big">{lucky.flower}</span><br /><span className="muted">နေ့နံပန်း: {sign.flower}</span></p>
             <p>⏰ ကံကောင်းနေ့ / အချိန်<br /><span className="big">{sign.name}</span><br />{lucky.time}</p>
           </div>
         </div>
@@ -152,10 +209,37 @@ export default function App() {
       {tab === 'more' && <More signId={signId} birth={birth} Lock={Lock} />}
       {tab === 'pro' && <Pro code={code} isPro={isPro} turso={turso} name={name} />}
 
-      <footer>
-        Mm NayNan — ဟောစာတမ်းများသည် ယုံကြည်မှုနှင့် ဖျော်ဖြေမှုအတွက်သာ ဖြစ်ပြီး ဆေးဘက်/ဥပဒေ/ငွေကြေး အကြံဉာဏ် မဟုတ်ပါ။<br />
-        Myanmar calendar conversion: Yan Naing Aye algorithm (myanmar-calendar) • <a href="/admin">Admin</a>
+      <footer className="footer">
+        <div className="footgrid">
+          <div>
+            <p className="footbrand"><Sparkles size={20} /> Mm NayNan</p>
+            <p className="muted">မြန်မာရိုးရာ နေ့နံဟောစာတမ်း၊ မဟာဘုတ်၊ နံပါတ်ဗေဒင်၊ တာရော့နှင့် အိပ်မက်အနက်ဖွင့် တစ်နေရာတည်းတွင်။</p>
+          </div>
+          <div>
+            <h4>Feature များ</h4>
+            {TABS.slice(1, 6).map(([id, label]) => <button key={id} className="footlink" onClick={() => setTab(id)}>{label}</button>)}
+          </div>
+          <div>
+            <h4>ထပ်မံ</h4>
+            {TABS.slice(6).map(([id, label]) => <button key={id} className="footlink" onClick={() => setTab(id)}>{label}</button>)}
+          </div>
+          <div>
+            <h4>ဆက်သွယ်ရန်</h4>
+            <p><Send size={15} /> Telegram <a href="https://t.me/hidecard1" target="_blank" rel="noreferrer">@hidecard1</a></p>
+            <p><Phone size={15} /> KPay {KPAY_NUMBER}</p>
+            <p className="muted"><ShieldCheck size={15} /> Pro Lifetime {PRO_PRICE.toLocaleString()} ကျပ်</p>
+          </div>
+        </div>
+        <p className="footnote">ဟောစာတမ်းများသည် ယုံကြည်မှုနှင့် ဖျော်ဖြေမှုအတွက်သာ ဖြစ်ပြီး ဆေးဘက်/ဥပဒေ/ငွေကြေး အကြံဉာဏ် မဟုတ်ပါ။
+        မြန်မာပြက္ခဒိန် — Yan Naing Aye algorithm • တာရော့ပုံ — Rider-Waite-Smith 1909 (Public Domain, Wikimedia Commons) •
+        ဓာတ်ပုံ — Wikimedia Commons</p>
+        <p className="muted">© {new Date().getFullYear()} Mm NayNan</p>
       </footer>
+      <nav className="bottomnav">
+        {TABS.slice(0, 5).map(([id, label, Icon]) => (
+          <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}><Icon size={21} /><span>{label}</span></button>
+        ))}
+      </nav>
     </div>
   );
 }
@@ -170,7 +254,7 @@ function Horo({ signId, Lock }: any) {
   return <div className="card"><h2>ဟောစာတမ်း</h2>
     <div>{(['day', 'month', 'year'] as const).map((p) => (
       <button key={p} className={'btn ' + (period === p ? 'gold' : 'ghost')} onClick={() => setPeriod(p)}>
-        {p === 'day' ? 'ဒီနေ့' : p === 'month' ? 'ဒီလ / လစဉ်' : 'ဒီနှစ် / နှစ်စဉ် 🔒'}
+        {p === 'day' ? 'ဒီနေ့' : p === 'month' ? 'ဒီလ / လစဉ်' : 'ဒီနှစ် / နှစ်စဉ် '}
       </button>))}</div>
     <div>{CATEGORIES.map((c) => (
       <button key={c.id} className={'btn ' + (cat === c.id ? '' : 'ghost')} onClick={() => setCat(c.id)}>{c.label}</button>))}</div>
@@ -190,21 +274,33 @@ function Trad({ signId, birth }: any) {
         <p><b>{mb.house.meaning}</b> — {mb.house.text}</p>
         <div className="matrix"><table><thead><tr><th>အိမ်</th><th>အဓိပ္ပာယ်</th><th>ဂြိုဟ်နေ့</th></tr></thead>
           <tbody>{mb.houses.map((h) => <tr key={h.en} style={h.mine ? { background: 'var(--card2)', fontWeight: 700 } : {}}>
-            <td>{h.name}{h.mine ? ' ⭐' : ''}</td><td>{h.meaning}</td><td>{h.weekday}</td></tr>)}</tbody></table></div>
+            <td>{h.name}{h.mine ? ' ' : ''}</td><td>{h.meaning}</td><td>{h.weekday}</td></tr>)}</tbody></table></div>
         <p className="muted">တွက်နည်း: (မြန်မာသက္ကရာဇ် − မွေးနေ့နံအမှတ်) ÷ ၇ အကြွင်းဖြင့် အိမ်ခွဲသည်။ စနေ=၀ … သောကြာ=၆။</p>
       </>}
       {bote && <><h3>၈ ဘုတ် — {bote.name} ({bote.meaning})</h3><p>{bote.text}</p>
         <p className="muted">ဘူမိ • အဂ္ဂိ • ဝါရိ • ဝါယော • အာကာသ • ကာလ • ဗောဓိ • အသူရာ</p></>}
       {birth && <><h3>နဝင်းစီး</h3><p>{NAWIN[nawin(birth)]}</p></>}
+      {mb && <><h3>နက္ခတ်</h3><p><b>{nakhat(mb.year).name}</b> — {nakhat(mb.year).text}</p></>}
+      {birth && (() => { const pp = planetaryPeriods(signId, birth); return <>
+        <h3>ဂြိုဟ်စီး သက်ပိုင်း (၁၀၈ နှစ် စက်ဝန်း)</h3>
+        <p>လက်ရှိအသက် {pp.ageYears.toFixed(1)} နှစ် — <b>{pp.current.planet}</b> သက်ပိုင်း
+          {pp.sub ? <>၊ အတွင်းပိုင်း <b>{pp.sub.planet}</b></> : null}</p>
+        <div className="matrix"><table><thead><tr><th>ဂြိုဟ်</th><th>နှစ်</th><th>အသက်</th></tr></thead>
+          <tbody>{pp.periods.map((x) => <tr key={x.signId} style={x.current ? { background: 'var(--card2)', fontWeight: 700 } : {}}>
+            <td>{x.planet}{x.current ? ' (လက်ရှိ)' : ''}</td><td>{x.years}</td><td>{x.fromAge}–{x.toAge}</td></tr>)}</tbody></table></div>
+      </>; })()}
+      {birth && <><h3>မွေးနေ့ အခါပေးရက်များ</h3>
+        {astroDays(birth).map((a) => <p key={a.name} className={a.kind === 'good' ? 'good' : a.kind === 'bad' ? 'bad' : ''}><b>{a.name}</b> — {a.text}</p>)}
+      </>}
     </div>
     <div className="card"><h2>{sign.name} — ဂြိုဟ်စရိုက်</h2>
       <p>ဂြိုဟ်: <b>{sign.planet}</b> • တိရစ္ဆာန်: <b>{sign.animal}</b> • အရပ်: <b>{sign.direction}</b></p>
       <p>{sign.traits}</p>
-      <p>💪 အားသာချက် — {sign.strengths}</p>
-      <p>⚠️ အားနည်းချက် — {sign.weaknesses}</p>
-      <p>🪔 ယတြာ / အဆောင်အကြံ — {sign.yadaya}</p>
-      <p>🎨 ကိုက်ညီအရောင်: {sign.color} • 🧭 အရပ်: {sign.direction} • 🔢 ဂဏန်း: {sign.numbers.join(', ')} • 💎 {sign.gem} • 🌸 {sign.flower}</p>
-      <p>💼 သင့်တော်အလုပ်များ — {sign.careers}</p>
+      <p> အားသာချက် — {sign.strengths}</p>
+      <p> အားနည်းချက် — {sign.weaknesses}</p>
+      <p> ယတြာ / အဆောင်အကြံ — {sign.yadaya}</p>
+      <p> ကိုက်ညီအရောင်: {sign.color} •  အရပ်: {sign.direction} •  ဂဏန်း: {sign.numbers.join(', ')} •  {sign.gem} •  {sign.flower}</p>
+      <p> သင့်တော်အလုပ်များ — {sign.careers}</p>
     </div>
   </>;
 }
@@ -218,22 +314,22 @@ function Numbers({ birth, name }: any) {
   const NumResult = ({ r, label }: any) => r && <div>
     <h3>{label}</h3><Score v={r.score} />
     <p>အမြစ်ဂဏန်း: <b>{r.root}</b> — {DIGIT_MEANING[r.root].title}</p>
-    <p>✅ ကောင်းသောဂဏန်း: {r.goodDigits.join(', ') || '—'} • ⚠️ သတိထားရသောဂဏန်း: {r.badDigits.join(', ') || '—'}</p>
+    <p> ကောင်းသောဂဏန်း: {r.goodDigits.join(', ') || '—'} •  သတိထားရသောဂဏန်း: {r.badDigits.join(', ') || '—'}</p>
     <div className="matrix"><table><thead><tr><th>အတွဲ</th><th>အဓိပ္ပာယ်</th></tr></thead>
       <tbody>{r.pairs.map((x: any, i: number) => <tr key={i}><td className={x.good ? 'good' : ''}>{x.pair}</td><td>{x.text}</td></tr>)}</tbody></table></div>
   </div>;
   return <>
-    <div className="card"><h2>📱 ဖုန်းနံပါတ် စစ်ဆေးခြင်း</h2>
+    <div className="card"><h2> ဖုန်းနံပါတ် စစ်ဆေးခြင်း</h2>
       <input inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="09xxxxxxxxx" />
       <NumResult r={p} label="ဖုန်းနံပါတ် Score" />
-      {p && <button className="btn gold" onClick={() => shareImage('ဖုန်းနံပါတ် Score', [`${phone}`, `Score: ${p.score}/100`, `အမြစ်ဂဏန်း ${p.root} — ${DIGIT_MEANING[p.root].title}`])}>📸 Score ပုံ Share</button>}
+      {p && <button className="btn gold" onClick={() => shareImage('ဖုန်းနံပါတ် Score', [`${phone}`, `Score: ${p.score}/100`, `အမြစ်ဂဏန်း ${p.root} — ${DIGIT_MEANING[p.root].title}`])}>Score ပုံ Share</button>}
     </div>
     <div className="card"><h2>အမည်နံပါတ် / Life Path</h2>
       <label>အမည်</label><input value={nm} onChange={(e) => setNm(e.target.value)} placeholder="အမည် ရိုက်ထည့်ပါ" />
       {nm && <p>အမည်နံပါတ် — <span className="big">{nameNumber(nm)}</span> {DIGIT_MEANING[nameNumber(nm)].title}။ {DIGIT_MEANING[nameNumber(nm)].text}</p>}
       {birth && <p>မွေးနေ့ဂဏန်း / Life Path Number — <span className="big">{lifePath(birth)}</span> {DIGIT_MEANING[lifePath(birth)].title}။ {DIGIT_MEANING[lifePath(birth)].text}</p>}
     </div>
-    <div className="card"><h2>🏠 အိမ်နံပါတ် / 🚗 ကားနံပါတ်</h2>
+    <div className="card"><h2> အိမ်နံပါတ် /  ကားနံပါတ်</h2>
       <label>အိမ်နံပါတ်</label><input value={house} onChange={(e) => setHouse(e.target.value)} placeholder="ဥပမာ 123" />
       <NumResult r={h} label="အိမ်နံပါတ် Score" />
       <label>ကားနံပါတ်</label><input value={car} onChange={(e) => setCar(e.target.value)} placeholder="ဥပမာ 7K-1234" />
@@ -251,16 +347,16 @@ function Compat({ Lock }: any) {
   const Sel = ({ v, set }: any) => <select value={v} onChange={(e) => set(Number(e.target.value))}>
     {DAY_SIGNS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>;
   return <>
-    <div className="card"><h2>💞 တိုက်ဆိုင်မှု စစ်ဆေးခြင်း</h2>
+    <div className="card"><h2> တိုက်ဆိုင်မှု စစ်ဆေးခြင်း</h2>
       <div>{[['love', 'ချစ်သူ စုံတွဲ'], ['marriage', 'လက်ထပ်ဖော်'], ['business', 'စီးပွားဖက်'], ['family', 'မိတ်ဆွေ/မိသားစု']].map(([k, l]) => (
         <button key={k} className={'btn ' + (kind === k ? 'gold' : 'ghost')} onClick={() => setKind(k)}>{l}</button>))}</div>
       <label>ပထမလူ နေ့နံ</label><Sel v={a} set={setA} />
       <label>ဒုတိယလူ နေ့နံ</label><Sel v={b} set={setB} />
       <div className="big">{r.percent}%</div><div className="scorebar"><i style={{ width: r.percent + '%' }} /></div>
       <p>{r.text}</p>
-      <button className="btn gold" onClick={() => shareImage('စုံတွဲ တိုက်ဆိုင်မှု', [`${signById(a).name} ❤️ ${signById(b).name}`, `${r.percent}%`, r.text])}>📸 % ပုံ Share</button>
+      <button className="btn gold" onClick={() => shareImage('စုံတွဲ တိုက်ဆိုင်မှု', [`${signById(a).name}  ${signById(b).name}`, `${r.percent}%`, r.text])}>% ပုံ Share</button>
     </div>
-    <div className="card"><h2>နေ့နံ ၈×၈ တိုက်ဆိုင်မှု Matrix 🔒</h2>
+    <div className="card"><h2>နေ့နံ ၈×၈ တိုက်ဆိုင်မှု Matrix </h2>
       <Lock label="၈×၈ Matrix အပြည့်အစုံ">
         <div className="matrix"><table><thead><tr><th></th>{DAY_SIGNS.map((s) => <th key={s.id}>{s.short}</th>)}</tr></thead>
           <tbody>{DAY_SIGNS.map((x) => <tr key={x.id}><th>{x.short}</th>
@@ -280,7 +376,7 @@ function ZodiacTab({ birth }: any) {
   const year = birth ? Number(birth.slice(0, 4)) : new Date().getFullYear();
   const cz = chineseZodiac(year);
   return <>
-    <div className="card"><h2>♈ ရာသီခွင် ၁၂ ခု</h2>
+    <div className="card"><h2> ရာသီခွင် ၁၂ ခု</h2>
       <div className="grid">{ZODIAC.map((x, i) => (
         <button key={x.name} className={'signbtn' + (sel === i ? ' on' : '')} onClick={() => setSel(i)}>{x.name}<br /><span className="muted">{x.dates}</span></button>))}</div>
       <h3>{z.name} — {z.element}ဓာတ်</h3><p>{z.text}</p>
@@ -293,7 +389,7 @@ function ZodiacTab({ birth }: any) {
       <div className="big">{pct}%</div>
       <p>{z.name} ({z.element}) နှင့် {ZODIAC[other].name} ({ZODIAC[other].element}) — {sameElement ? 'ဓာတ်တူသဖြင့် နားလည်မှု ကောင်းသည်။' : 'ဓာတ်မတူသော်လည်း ဖြည့်စွက်ပေးနိုင်သော ဆက်ဆံရေး ဖြစ်သည်။'}</p>
     </div>
-    <div className="card"><h2>🐉 တရုတ် ၁၂ နှစ် (Chinese Zodiac)</h2>
+    <div className="card"><h2> တရုတ် ၁၂ နှစ် (Chinese Zodiac)</h2>
       <p>{year} ခုနှစ်ဖွား — <span className="big">{cz.name}</span></p><p>{cz.text}</p>
       <div className="grid">{Array.from({ length: 12 }, (_, i) => {
         const y = year - ((year - 2024 + 4) % 12 + 12) % 12 + i;
@@ -319,7 +415,7 @@ function TarotTab({ Lock }: any) {
   const positions = ['အတိတ်', 'ပစ္စုပ္ပန်', 'အနာဂတ်', 'အကြံပြုချက်', 'ရလဒ်'];
   const yesNo = cards.length === 1 && label === 'yesno';
   const yes = yesNo && !cards[0].rev && cards[0].idx % 3 !== 2;
-  return <div className="card"><h2>🃏 တာရော့ (၇၈ ကတ်)</h2>
+  return <div className="card"><h2> တာရော့ (၇၈ ကတ်)</h2>
     <label>မေးခွန်း (Yes/No အတွက်)</label>
     <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="မေးခွန်း ရိုက်ထည့်ပါ" />
     <div>
@@ -336,13 +432,14 @@ function TarotTab({ Lock }: any) {
     </Lock>
     {cards.length > 0 && <>
       <h3>{label === 'yesno' ? `မေးခွန်း: ${question || '—'}` : label}</h3>
-      {yesNo && <div className="big">{yes ? '✅ ဟုတ်တယ်' : '❌ မဟုတ်ဘူး'}</div>}
+      {yesNo && <div className="big">{yes ? ' ဟုတ်တယ်' : ' မဟုတ်ဘူး'}</div>}
       {label === 'choose' && cards.length === 2 && (
         <div className="big">ရွေးသင့်တာ — {cards[0].rev === cards[1].rev ? 'ပထမရွေးချယ်မှု' : cards[0].rev ? 'ဒုတိယရွေးချယ်မှု' : 'ပထမရွေးချယ်မှု'}</div>)}
       <div className="tarot">{cards.map((c, i) => (
         <div key={i} className="tcard">
           <div className="muted">{label === 'choose' ? `ရွေးချယ်မှု ${i + 1}` : positions[i] ?? ''}</div>
-          <div className="sym" style={c.rev ? { transform: 'rotate(180deg)' } : {}}>🃏</div>
+          <img className="tarotimg" src={TAROT[c.idx].img} alt={TAROT[c.idx].name} loading="lazy"
+            style={c.rev ? { transform: 'rotate(180deg)' } : {}} />
           <b>{TAROT[c.idx].mm}</b><br /><span className="muted">{TAROT[c.idx].name}{c.rev ? ' (ပြောင်းပြန်)' : ''}</span>
           <p>{c.rev ? TAROT[c.idx].reversed : TAROT[c.idx].text}</p>
         </div>))}</div>
@@ -359,33 +456,33 @@ function More({ signId, birth, Lock }: any) {
   const results = DREAMS.filter((d) => !q || d.word.includes(q)).slice(0, 30);
   const names = BABY_NAMES[signId][gender];
   return <>
-    <div className="card"><h2>💭 အိပ်မက်အနက်ဖွင့် Dictionary ({DREAMS.length} လုံး)</h2>
+    <div className="card"><h2> အိပ်မက်အနက်ဖွင့် Dictionary ({DREAMS.length} လုံး)</h2>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ရှာရန် — ဥပမာ မြွေ၊ ငါး၊ ရွှေ" />
       {results.map((d) => <p key={d.word}><b>{d.word}</b> — {d.meaning}</p>)}
       {!results.length && <p className="muted">မတွေ့ပါ။ အခြားစာလုံးဖြင့် ရှာကြည့်ပါ။</p>}
     </div>
-    <div className="card"><h2>👶 ကလေးအမည် မှည့်ပေးခြင်း</h2>
+    <div className="card"><h2> ကလေးအမည် မှည့်ပေးခြင်း</h2>
       <p>{signById(signId).name} — အမည်အစ အက္ခရာ: <b>{signById(signId).letters}</b></p>
       <button className={'btn ' + (gender === 'boy' ? 'gold' : 'ghost')} onClick={() => setGender('boy')}>ကျား</button>
       <button className={'btn ' + (gender === 'girl' ? 'gold' : 'ghost')} onClick={() => setGender('girl')}>မ</button>
       <p>{names.slice(0, 3).join(' • ')}</p>
       <Lock label="အမည်အပြည့်အစုံ စာရင်း"><p>{names.join(' • ')}</p></Lock>
     </div>
-    <div className="card"><h2>📅 မြန်မာပြက္ခဒိန် ပြောင်းခြင်း</h2>
+    <div className="card"><h2> မြန်မာပြက္ခဒိန် ပြောင်းခြင်း</h2>
       <label>Gregorian ရက်</label>
       <input type="date" value={gDate} onChange={(e) => setGDate(e.target.value)} />
       <p>မြန်မာရက် — <b>{myanmarDate(gDate)}</b></p>
       <label>မြန်မာရက် (English ပုံစံ — ဥပမာ 10 Tagu, 1350)</label>
       <input value={mmText} onChange={(e) => setMmText(e.target.value)} placeholder="10 Tagu, 1350" />
       {mmText && <p>Gregorian — <b>{toGregorian(mmText) || 'ပုံစံမှားနေသည်'}</b></p>}
-      {birth && <p>🎂 အသက် — <b>{ageOf(birth).years} နှစ် {ageOf(birth).months} လ {ageOf(birth).days} ရက်</b> (စုစုပေါင်း {ageOf(birth).totalDays.toLocaleString()} ရက်)</p>}
+      {birth && <p> အသက် — <b>{ageOf(birth).years} နှစ် {ageOf(birth).months} လ {ageOf(birth).days} ရက်</b> (စုစုပေါင်း {ageOf(birth).totalDays.toLocaleString()} ရက်)</p>}
     </div>
-    <div className="card"><h2>🌟 ရက်ကောင်း ရွေးပေးခြင်း 🔒</h2>
+    <div className="card"><h2> ရက်ကောင်း ရွေးပေးခြင်း </h2>
       <div>{['မင်္ဂလာ', 'အိမ်ပြောင်း', 'ဆိုင်ဖွင့်', 'ခရီးထွက်'].map((p) => (
         <button key={p} className={'btn ' + (purpose === p ? 'gold' : 'ghost')} onClick={() => setPurpose(p)}>{p}</button>))}</div>
       <Lock label="ရက်ကောင်း ရွေးပေးခြင်း အပြည့်အစုံ">
-        {auspiciousDays(signId, purpose).map((d) => (
-          <p key={d.date}>📅 <b>{d.date}</b> ({d.weekday}) — {myanmarDate(d.date)} • Score <b>{d.score}</b></p>))}
+        {auspiciousReal(signId, purpose).map((d) => (
+          <p key={d.date}> <b>{d.date}</b> ({d.weekday}) — {myanmarDate(d.date)} • Score <b>{d.score}</b>{d.marks.length ? ' • ' + d.marks.join(', ') : ''}</p>))}
       </Lock>
     </div>
   </>;
@@ -396,20 +493,20 @@ function Pro({ code, isPro, turso, name }: any) {
   const [msg, setMsg] = useState('');
   const submit = async () => {
     const r = await apiSubmitPayment({ deviceCode: code, ...form, plan: 'pro_lifetime', amount: PRO_PRICE, method: 'kpay' });
-    if (r.ok) setMsg('✅ Payment claim တင်ပြီးပါပြီ။ Telegram @' + TELEGRAM + ' သို့ KPay screenshot နှင့် Device Code ပို့ပေးပါ။ Admin အတည်ပြုပြီးလျှင် Pro ပွင့်ပါမည်။');
+    if (r.ok) setMsg(' Payment claim တင်ပြီးပါပြီ။ Telegram @' + TELEGRAM + ' သို့ KPay screenshot နှင့် Device Code ပို့ပေးပါ။ Admin အတည်ပြုပြီးလျှင် Pro ပွင့်ပါမည်။');
     else {
       const local = JSON.parse(localStorage.getItem('nn-claims') ?? '[]');
       local.push({ deviceCode: code, ...form, amount: PRO_PRICE, at: new Date().toISOString() });
       localStorage.setItem('nn-claims', JSON.stringify(local));
-      setMsg('⚠️ Server (Turso) မချိတ်ရသေးပါ — claim ကို ဒီ device တွင် သိမ်းထားပြီး Telegram @' + TELEGRAM + ' သို့ screenshot + Device Code ပို့ပေးပါ။');
+      setMsg(' Server (Turso) မချိတ်ရသေးပါ — claim ကို ဒီ device တွင် သိမ်းထားပြီး Telegram @' + TELEGRAM + ' သို့ screenshot + Device Code ပို့ပေးပါ။');
     }
   };
-  return <div className="card"><h2>⭐ Mm NayNan Pro — Lifetime {PRO_PRICE.toLocaleString()} ကျပ်</h2>
-    {isPro ? <p className="good"><b>✅ Pro ပွင့်ပြီးပါပြီ။</b> Feature အကုန် သုံးနိုင်ပါပြီ။</p> : <>
+  return <div className="card"><h2> Mm NayNan Pro — Lifetime {PRO_PRICE.toLocaleString()} ကျပ်</h2>
+    {isPro ? <p className="good"><b> Pro ပွင့်ပြီးပါပြီ။</b> Feature အကုန် သုံးနိုင်ပါပြီ။</p> : <>
       <p>Pro တွင် ပါဝင်သည် — နှစ်စဉ်ဟောစာတမ်း အပြည့်၊ တာရော့ ငါးကတ်၊ ၈×၈ Matrix၊ ရက်ကောင်းရွေးခြင်း၊ ကလေးအမည် အပြည့်စာရင်း။</p>
       <h3>ငွေပေးချေရန်</h3>
-      <p>📱 <b>KPay: {KPAY_NUMBER}</b> သို့ {PRO_PRICE.toLocaleString()} ကျပ် လွှဲပါ။</p>
-      <p>💬 လွှဲပြီးလျှင် Telegram <a href={`https://t.me/${TELEGRAM}`} target="_blank" rel="noreferrer">@{TELEGRAM}</a> သို့ screenshot နှင့် အောက်ပါ Device Code ပို့ပေးပါ။ Admin အတည်ပြုပြီးလျှင် Pro ပွင့်ပါမည်။</p>
+      <p> <b>KPay: {KPAY_NUMBER}</b> သို့ {PRO_PRICE.toLocaleString()} ကျပ် လွှဲပါ။</p>
+      <p> လွှဲပြီးလျှင် Telegram <a href={`https://t.me/${TELEGRAM}`} target="_blank" rel="noreferrer">@{TELEGRAM}</a> သို့ screenshot နှင့် အောက်ပါ Device Code ပို့ပေးပါ။ Admin အတည်ပြုပြီးလျှင် Pro ပွင့်ပါမည်။</p>
       <p>Device Code — <b>{code}</b></p>
       <label>အမည်</label><input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
       <label>ဖုန်းနံပါတ်</label><input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="09xxxxxxxxx" />

@@ -44,3 +44,46 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:26px;line-hei
 a{color:var(--gold)}
 .matrix{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:480px){.card{padding:15px;border-radius:17px}header.top{padding-top:22px}.big{font-size:28px}}
+
+/* Nav / Hero / Footer */
+.topnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 4px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--gold);font-size:20px;font-weight:800;cursor:pointer;white-space:nowrap}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks button{display:flex;align-items:center;gap:6px;white-space:nowrap;background:none;border:0;color:var(--muted);border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer;min-height:44px}
+.navlinks button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700}
+.navpro{display:flex;align-items:center;gap:6px;margin:0!important;white-space:nowrap}
+.hero{position:relative;border-radius:24px;overflow:hidden;margin:16px 0;box-shadow:var(--shadow);min-height:420px;display:flex}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.herooverlay{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(180deg,rgba(10,6,24,.18),rgba(10,6,24,.82) 72%);color:#fff}
+.herokicker{display:flex;align-items:center;gap:7px;color:#ffd970;font-weight:700;margin:0}
+.herooverlay h1{margin:4px 0;font-size:clamp(40px,8vw,64px);line-height:1.1;color:#fff}
+.herosub{font-size:clamp(15px,3.4vw,19px);margin:4px 0;color:#efe9ff}
+.herotoday{color:#ffe9a8;margin:8px 0}
+.herocta{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.herocta .btn{display:inline-flex;align-items:center;gap:7px}
+.herostats{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;color:#e9e2ff}
+.herostats b{color:#ffd970;font-size:20px}
+.featuregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin:14px 0}
+.featurecard{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;min-height:170px;box-shadow:var(--shadow);text-align:left}
+.featurecard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.featuretext{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;color:#fff;background:linear-gradient(180deg,transparent,rgba(10,6,24,.88));display:flex;flex-direction:column}
+.featuretext b{font-size:18px}.featuretext small{color:#e9e2ff}
+.tarotimg{width:100%;max-width:230px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.footer{margin-top:36px;border-top:1px solid var(--line);padding:28px 4px 10px}
+.footgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:22px}
+.footbrand{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:20px;font-weight:800;margin:0 0 8px}
+.footer h4{margin:0 0 10px;color:var(--gold)}
+.footlink{display:block;background:none;border:0;color:var(--muted);padding:5px 0;font-size:15px;cursor:pointer;text-align:left}
+.footlink:hover{color:var(--text)}
+.footnote{color:var(--muted);font-size:13px;line-height:1.8;margin-top:22px}
+.bottomnav{display:none}
+@media(max-width:760px){
+  .navlinks{display:none}
+  .hero{min-height:460px}
+  .herooverlay{padding:20px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;border-radius:12px;cursor:pointer;min-height:52px}
+  .bottomnav button.on{color:var(--gold);font-weight:700}
+  .wrap{padding-bottom:110px}
+}
