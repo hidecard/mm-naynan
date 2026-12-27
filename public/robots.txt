@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mm-naynan.vercel.app/sitemap.xml
