@@ -127,9 +127,6 @@ export default function App() {
               <button className="btn gold" onClick={() => setTab('horo')}>ဒီနေ့ဟောစာတမ်း ဖတ်ရန် <ChevronRight size={18} /></button>
               <button className="btn ghost" onClick={() => setTab('tarot')}><Layers size={18} /> တာရော့ဆွဲရန်</button>
             </div>
-            <div className="herostats">
-              <span><b>59</b> Feature</span><span><b>78</b> တာရော့ကတ်</span><span><b>220</b> အိပ်မက်စာလုံး</span><span><b>8</b> နေ့နံ</span>
-            </div>
           </div>
         </section>
       )}
@@ -191,27 +188,14 @@ export default function App() {
             <p><b>{c.mm}</b> — {c.name}</p><p>{c.text}</p>
             <button className="btn" onClick={() => setTab('tarot')}>တာရော့ ထပ်ဆွဲရန်</button>
           </div>); })()}
-        <div className="featuregrid">
-          {[
-            ['trad', IMG.bagan, 'မဟာဘုတ် + ဂြိုဟ်စီး', 'မြန်မာသက္ကရာဇ် အတိအကျ တွက်ချက်မှု'],
-            ['tarot', IMG.tarot, 'တာရော့ ၇၈ ကတ်', 'Rider-Waite ပုံအစစ်ဖြင့် ဆွဲရန်'],
-            ['zodiac', IMG.sun, 'ရာသီခွင် ၁၂ ခု', 'နေ့စဉ်ဟောစာတမ်းနှင့် တိုက်ဆိုင်မှု'],
-            ['more', IMG.moon, 'အိပ်မက်အနက်ဖွင့်', 'စာလုံး ၂၂၀ ရှာဖွေရန်'],
-          ].map(([id, img, title, sub]) => (
-            <button key={id} className="featurecard" onClick={() => setTab(id)}>
-              <img src={img} alt={title} loading="lazy" />
-              <span className="featuretext"><b>{title}</b><small>{sub}</small></span>
-            </button>
-          ))}
-        </div>
       </>}
 
       {tab === 'home' && (
         <div className="card"><h2><Layers size={20} /> Feature အကုန်</h2>
-          <div className="grid">{TABS.filter(([id]) => id !== 'home').map(([id, label, Icon]) => (
+          <div className="dirgrid">{TABS.filter(([id]) => id !== 'home').map(([id, label, Icon]) => (
             <button key={id} className="signbtn" onClick={() => setTab(id)}><Icon size={22} /><br />{label}</button>))}
           </div>
-          <p className="muted">အောက်ဘားကို ဘေးတိုက် ဆွဲရင်လည်း Feature အကုန် တွေ့မယ်။</p>
+          
         </div>
       )}
       {tab === 'horo' && <Horo signId={signId} Lock={Lock} />}

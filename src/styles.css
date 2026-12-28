@@ -135,3 +135,16 @@ td,th{padding:9px 7px}
   .bottomnav::-webkit-scrollbar{display:none}
   .bottomnav button{flex:0 0 68px}
 }
+
+/* v1.7 declutter */
+.card{animation:none;background:var(--card);border-radius:18px;margin:12px 0;box-shadow:none}
+.card h2{font-size:19px}
+.hero{min-height:300px;border-radius:20px}
+.herooverlay{padding:22px}
+.herooverlay h1{font-size:clamp(34px,7vw,52px)}
+.dirgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dirgrid .signbtn{min-height:76px;font-size:14px;padding:12px 4px}
+.signbtn{min-height:60px}
+body{font-size:16px}
+@media(max-width:760px){.hero{min-height:330px}.dirgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.dirgrid{grid-template-columns:repeat(5,1fr)}}
