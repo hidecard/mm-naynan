@@ -77,7 +77,8 @@ export default function App() {
   const [isPro, setIsPro] = useState(localStorage.getItem('nn-pro') === '1');
   const [turso, setTurso] = useState<boolean | null>(null);
   const code = useMemo(deviceCode, []);
-  const signId = manualSign ?? (birth ? daySignId(birth, btime) : 0);
+  const todaySignId = [0, 1, 2, 3, 5, 6, 7][new Date().getDay()];
+  const signId = manualSign ?? (birth ? daySignId(birth, btime) : todaySignId);
   const sign = signById(signId);
   const today = todayISO();
   const daily = reading(signId, today, 'general');
@@ -152,7 +153,7 @@ export default function App() {
           <button className="btn" onClick={saveProfile}>Profile သိမ်းရန်</button>
         </div>
         <div className="card">
-          <h2>ဒီနေ့အတွက် ဟောစာတမ်း — {sign.name}</h2>
+          <h2>ဒီနေ့အတွက် ဟောစာတမ်း — {sign.name} (ဒီနေ့ {signById(todaySignId).name})</h2>
           <Score v={daily.score} />
           <p>{daily.text}</p>
           <div className="grid2">
