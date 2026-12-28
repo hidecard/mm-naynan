@@ -128,3 +128,10 @@ td,th{padding:9px 7px}
   .card{padding:24px}
   .featuregrid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* v1.6 all features reachable on phone */
+@media(max-width:760px){
+  .bottomnav{overflow-x:auto;scrollbar-width:none}
+  .bottomnav::-webkit-scrollbar{display:none}
+  .bottomnav button{flex:0 0 68px}
+}

@@ -206,6 +206,14 @@ export default function App() {
         </div>
       </>}
 
+      {tab === 'home' && (
+        <div className="card"><h2><Layers size={20} /> Feature အကုန်</h2>
+          <div className="grid">{TABS.filter(([id]) => id !== 'home').map(([id, label, Icon]) => (
+            <button key={id} className="signbtn" onClick={() => setTab(id)}><Icon size={22} /><br />{label}</button>))}
+          </div>
+          <p className="muted">အောက်ဘားကို ဘေးတိုက် ဆွဲရင်လည်း Feature အကုန် တွေ့မယ်။</p>
+        </div>
+      )}
       {tab === 'horo' && <Horo signId={signId} Lock={Lock} />}
       {tab === 'lucky' && (
         <div className="card"><h2> Lucky Features — {sign.name}</h2>
@@ -263,7 +271,7 @@ export default function App() {
         <p className="muted">© {new Date().getFullYear()} Mm NayNan</p>
       </footer>
       <nav className="bottomnav">
-        {TABS.slice(0, 5).map(([id, label, Icon]) => (
+        {TABS.map(([id, label, Icon]) => (
           <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}><Icon size={21} /><span>{label}</span></button>
         ))}
       </nav>
