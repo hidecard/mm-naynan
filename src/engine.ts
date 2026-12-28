@@ -1,4 +1,5 @@
 import { DAY_SIGNS, DIGIT_MEANING, MAHABOTE, ZODIAC, CHINESE_ZODIAC } from './data';
+import { EXTRA, SIGN_FLAVOR } from './readings';
 // @ts-ignore - no types shipped
 import mcal from 'myanmar-calendar';
 
@@ -127,13 +128,13 @@ export function chineseZodiac(year: number) {
   const idx = (((year - 2024 + 4) % 12) + 12) % 12;
   return CHINESE_ZODIAC[idx];
 }
-export type Category = 'general' | 'love' | 'money' | 'work' | 'education' | 'health' | 'travel';
+export type Category = 'general' | 'love' | 'money' | 'work' | 'education' | 'health' | 'travel' | 'family' | 'spirit';
 export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'general', label: 'ယေဘုယျ' }, { id: 'love', label: 'ချစ်ရေး' }, { id: 'money', label: 'စီးပွား/ငွေရေး' },
   { id: 'work', label: 'အလုပ်အကိုင်' }, { id: 'education', label: 'ပညာရေး' }, { id: 'health', label: 'ကျန်းမာရေး' },
-  { id: 'travel', label: 'ခရီးသွားရေး' },
+  { id: 'travel', label: 'ခရီးသွားရေး' }, { id: 'family', label: 'မိသားစု' }, { id: 'spirit', label: 'ဘာသာရေး/စိတ်ချမ်းသာ' },
 ];
-const BANKS: Record<Category, { open: string[]; mid: string[]; advice: string[] }> = {
+const BASE_BANKS: Partial<Record<Category, { open: string[]; mid: string[]; advice: string[] }>> = {
   general: {
     open: ['ဒီကာလတွင် ကံဇာတာ တက်နေပြီး လုပ်ဆောင်မှုတိုင်း အကျိုးရလဒ် ကောင်းမည်။', 'စိတ်တည်ငြိမ်ပြီး ဆုံးဖြတ်ချက်များ မှန်ကန်မည့် ကာလဖြစ်သည်။', 'မိတ်ဆွေကောင်းများ၏ အကူအညီ ရရှိမည့် ကာလဖြစ်သည်။', 'အပြောင်းအလဲကောင်းများ ရောက်လာမည့် ကာလဖြစ်သည်။'],
     mid: ['အလုပ်အကိုင်နှင့် ငွေကြေးဘက်တွင် တိုးတက်မှု မြင်ရမည်။', 'စောင့်ဆိုင်းနေသော ကိစ္စများ အဖြေရလာမည်။', 'အခွင့်အရေးသစ်များ ပေါ်လာသဖြင့် အဆင်သင့်ရှိပါ။', 'မိသားစုအတွင်း သာယာမှုရှိပြီး စိတ်ချမ်းသာရမည်။'],
@@ -172,9 +173,13 @@ const BANKS: Record<Category, { open: string[]; mid: string[]; advice: string[] 
 };
 export function reading(signId: number, period: string, cat: Category): { text: string; score: number } {
   const seed = `${signId}|${period}|${cat}`;
-  const bank = BANKS[cat];
-  const text = `${pick(bank.open, seed + 'o')} ${pick(bank.mid, seed + 'm')} အကြံပြုချက် — ${pick(bank.advice, seed + 'a')}`;
-  return { text, score: scoreFrom(seed, 55, 98) };
+  const base = BASE_BANKS[cat] ?? { open: [], mid: [], advice: [] };
+  const extra = EXTRA[cat] ?? { open: [], mid: [], advice: [] };
+  const bank = { open: [...base.open, ...extra.open], mid: [...base.mid, ...extra.mid], advice: [...base.advice, ...extra.advice] };
+  const score = scoreFrom(seed, 55, 98);
+  const tier = score >= 85 ? 'ကံအလွန်ကောင်းသော ကာလဖြစ်သည်။' : score >= 70 ? 'ကံကောင်းသော ကာလဖြစ်သည်။' : 'သတိထားလုပ်ဆောင်ရမည့် ကာလဖြစ်သော်လည်း ကြိုးစားမှုက အကျိုးပေးမည်။';
+  const text = `${tier} ${pick(bank.open, seed + 'o')} ${pick(bank.mid, seed + 'm')} ${SIGN_FLAVOR[signId] ?? ''} အကြံပြုချက် — ${pick(bank.advice, seed + 'a')}`;
+  return { text, score };
 }
 export function luckyOf(signId: number, dateStr: string) {
   const sign = DAY_SIGNS.find((s) => s.id === signId) ?? DAY_SIGNS[0];

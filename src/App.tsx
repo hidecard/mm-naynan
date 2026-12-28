@@ -9,6 +9,7 @@ import { KPAY_NUMBER, TELEGRAM, PRO_PRICE, deviceCode, apiSaveProfile, apiSubmit
 import Admin from './Admin';
 import { astroDays, nakhat, planetaryPeriods, moonPhase, myanmarParts, auspiciousReal } from './astro';
 import { planetPositions, ascendant, sunTimes, rahuKalam, numerologyCycles, nameNumbers, biorhythm, luckyCalendar, upcomingFullMoons, PLANET_MANTRA, tatyout, tithiNakshatra, planetaryHour, loShu, kuaNumber, FORTUNE_STICKS, DHAMMA_QUOTES, MOLE_OMENS, TWITCH_OMENS, dreamNumbers, MYANMAR_HOLIDAYS } from './extra';
+import { DO_LIST, DONT_LIST } from './readings';
 import {
   Home, Sparkles, Clover, Flame, Hash, Heart, Star, Layers, MoonStar, Crown, Lock as LockIcon, Camera,
   Check, X, Palette, Compass, Gem, Flower2, Clock, Phone, Car, Building2, Baby, CalendarDays,
@@ -157,8 +158,8 @@ export default function App() {
           <Score v={daily.score} />
           <p>{daily.text}</p>
           <div className="grid2">
-            <div><h3 className="good"> ဒီနေ့ လုပ်သင့်တာ</h3><p>{pick(['အရေးကြီးကိစ္စကို မနက်ပိုင်းတွင် စတင်ပါ။', 'မိတ်ဆွေဟောင်းထံ ဆက်သွယ်ပါ။', 'စုဆောင်းမှုအတွက် ငွေဖယ်ထားပါ။', 'ကုသိုလ်ကောင်းမှု ပြုပါ။'], signId + today + 'do')}</p></div>
-            <div><h3 className="bad"> ဒီနေ့ မလုပ်သင့်တာ</h3><p>{pick(['စိတ်တိုပြီး ဆုံးဖြတ်ချက်မချပါနှင့်။', 'ငွေချေးငှားခြင်း ရှောင်ပါ။', 'အလျင်လိုပြီး လက်မှတ်မထိုးပါနှင့်။', 'ညဉ့်နက်အောင် မနေပါနှင့်။'], signId + today + 'dont')}</p></div>
+            <div><h3 className="good"> ဒီနေ့ လုပ်သင့်တာ</h3><p>{pick(DO_LIST, signId + today + 'do')}</p></div>
+            <div><h3 className="bad"> ဒီနေ့ မလုပ်သင့်တာ</h3><p>{pick(DONT_LIST, signId + today + 'dont')}</p></div>
           </div>
           <p> Lucky Number <b>{lucky.number}</b> • အရောင် <b>{lucky.color}</b> • အရပ် <b>{lucky.direction}</b></p>
           <button className="btn gold" onClick={() => shareImage(`${sign.name} — ဒီနေ့ဟောစာတမ်း`, [`ကံ Score: ${daily.score}/100`, daily.text, `Lucky Number: ${lucky.number} • ${lucky.color} • ${lucky.direction}`])}>
@@ -376,6 +377,9 @@ function Compat({ Lock }: any) {
       <label>ဒုတိယလူ နေ့နံ</label><Sel v={b} set={setB} />
       <div className="big">{r.percent}%</div><div className="scorebar"><i style={{ width: r.percent + '%' }} /></div>
       <p>{r.text}</p>
+      <h3>အားသာချက်</h3><p>{r.percent >= 85 ? 'နားလည်မှုနှင့် ယုံကြည်မှု အလွန်ခိုင်မာပြီး ရည်မှန်းချက်များ တူညီသည်။' : r.percent >= 72 ? 'အပြန်အလှန် ဖြည့်စွက်ပေးနိုင်ပြီး ဆက်ဆံရေး တည်ငြိမ်သည်။' : 'ကွဲပြားမှုများက သင်ယူစရာများစွာ ပေးနိုင်သည်။'}</p>
+      <h3>သတိထားရမည်</h3><p>{r.percent >= 85 ? 'အလွန်ရင်းနှီးမှုကြောင့် ကိုယ်ပိုင်အချိန် မေ့တတ်သည်။' : r.percent >= 72 ? 'အမြင်ကွဲလွဲမှုများကို စောစော ညှိနှိုင်းပါ။' : 'စိတ်ခံစားချက် ပြင်းထန်ချိန်တွင် ဆုံးဖြတ်ချက် မချပါနှင့်။'}</p>
+      <h3>အကြံပြုချက်</h3><p>ပွင့်လင်းစွာ ပြောဆိုပြီး တစ်ဦး၏ နေ့နံကံကောင်းအရောင် {signById(a).color} နှင့် {signById(b).color} ကို အတူသုံးပါက ကံပိုပွင့်မည်။</p>
       <button className="btn gold" onClick={() => shareImage('စုံတွဲ တိုက်ဆိုင်မှု', [`${signById(a).name}  ${signById(b).name}`, `${r.percent}%`, r.text])}>% ပုံ Share</button>
     </div>
     <div className="card"><h2>နေ့နံ ၈×၈ တိုက်ဆိုင်မှု Matrix </h2>
