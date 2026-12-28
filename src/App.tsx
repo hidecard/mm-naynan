@@ -215,8 +215,17 @@ export default function App() {
             <p> ဒီနေ့ကံကောင်းအရပ်<br /><span className="big">{lucky.direction}</span><br /><span className="muted">နေ့နံအရပ်: {sign.direction}</span></p>
             <p> ကံကောင်းကျောက်မျက်<br /><span className="big">{lucky.gem}</span><br /><span className="muted">နေ့နံကျောက်: {sign.gem}</span></p>
             <p> ကံကောင်းပန်း<br /><span className="big">{lucky.flower}</span><br /><span className="muted">နေ့နံပန်း: {sign.flower}</span></p>
-            <p>⏰ ကံကောင်းနေ့ / အချိန်<br /><span className="big">{sign.name}</span><br />{lucky.time}</p>
+            <p>ကံကောင်းနေ့ / အချိန်<br /><span className="big">{sign.name}</span><br />{lucky.time}</p>
           </div>
+          <button className="btn gold" onClick={() => {
+            const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+            const x = c.getContext('2d')!; const g = x.createLinearGradient(0, 0, 0, 1920);
+            g.addColorStop(0, '#120e20'); g.addColorStop(1, sign.colorHex); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+            x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold 90px sans-serif';
+            x.fillText('Mm NayNan', 540, 500); x.font = 'bold 220px sans-serif'; x.fillText(String(lucky.number), 540, 900);
+            x.font = '70px sans-serif'; x.fillText(sign.name + ' • ' + lucky.color, 540, 1150); x.fillText(lucky.direction, 540, 1280);
+            const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'mm-naynan-wallpaper.png'; a.click();
+          }}>Lucky Wallpaper Download</button>
         </div>
       )}
       {tab === 'trad' && <Trad signId={signId} birth={birth} />}
@@ -471,8 +480,20 @@ function TarotTab({ Lock }: any) {
           <b>{TAROT[c.idx].mm}</b><br /><span className="muted">{TAROT[c.idx].name}{c.rev ? ' (ပြောင်းပြန်)' : ''}</span>
           <p>{c.rev ? TAROT[c.idx].reversed : TAROT[c.idx].text}</p>
         </div>))}</div>
+      <button className="btn gold" onClick={() => {
+        const j = JSON.parse(localStorage.getItem('mmn-tarot-journal') || '[]');
+        j.unshift({ date: todayISO(), label, cards: cards.map((c) => TAROT[c.idx].mm + (c.rev ? ' (ပြောင်းပြန်)' : '')).join(', ') });
+        localStorage.setItem('mmn-tarot-journal', JSON.stringify(j.slice(0, 30))); alert('Journal ထဲ သိမ်းပြီးပြီ');
+      }}>Journal ထဲ သိမ်းရန်</button>
     </>}
+    <TarotJournal />
   </div>;
+}
+
+function TarotJournal() {
+  const [j] = useState<any[]>(() => JSON.parse(localStorage.getItem('mmn-tarot-journal') || '[]'));
+  if (!j.length) return null;
+  return <div><h3>တာရော့ Journal</h3>{j.map((x, i) => <p key={i}><b>{x.date}</b> {x.label} — {x.cards}</p>)}</div>;
 }
 
 function More({ signId, birth, Lock }: any) {
@@ -513,7 +534,42 @@ function More({ signId, birth, Lock }: any) {
           <p key={d.date}> <b>{d.date}</b> ({d.weekday}) — {myanmarDate(d.date)} • Score <b>{d.score}</b>{d.marks.length ? ' • ' + d.marks.join(', ') : ''}</p>))}
       </Lock>
     </div>
+    <FortuneExtras />
+    <PeopleBox signId={signId} />
+    <div className="card"><h2><CalendarDays size={20} /> ဒီလ ရက်ကောင်း ပြက္ခဒိန်</h2>
+      <div className="matrix"><table><tbody>
+        {Array.from({ length: Math.ceil(luckyCalendar(new Date().getFullYear(), new Date().getMonth()).length / 7) }, (_, w) => (
+          <tr key={w}>{luckyCalendar(new Date().getFullYear(), new Date().getMonth()).slice(w * 7, w * 7 + 7).map((d) => (
+            <td key={d.day} style={{ background: d.good ? 'rgba(46,204,113,.18)' : d.bad ? 'rgba(231,76,60,.15)' : 'transparent' }}>
+              <b>{d.day}</b><br /><small>{d.mm}</small>{d.marks.length ? <><br /><small>{d.marks[0]}</small></> : null}
+            </td>))}</tr>))}
+      </tbody></table></div>
+      <p className="muted">အစိမ်း = ရက်ကောင်း၊ အနီ = သတိထားရက်</p>
+    </div>
+    <div className="card"><h2><CalendarDays size={20} /> မြန်မာ ရုံးပိတ်ရက်များ</h2>
+      {MYANMAR_HOLIDAYS.map(([d, n]) => <p key={d}><b>{d}</b> — {n}</p>)}
+    </div>
+    <div className="card"><h2><Moon size={20} /> လာမည့် လပြည့်နေ့များ</h2>
+      {upcomingFullMoons(6).map((f) => <p key={f.iso}><b>{f.iso}</b> — {f.mm}</p>)}
+      <button className="btn" onClick={() => {
+        const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', ...upcomingFullMoons(12).flatMap((f) => ['BEGIN:VEVENT', `UID:${f.iso}@mm-naynan`, `DTSTART;VALUE=DATE:${f.iso.replace(/-/g, '')}`, `SUMMARY:လပြည့်နေ့ ${f.mm}`, 'END:VEVENT']), 'END:VCALENDAR'].join('\r\n');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'mm-naynan-fullmoons.ics'; a.click();
+      }}>Calendar (.ics) Download</button>
+      <button className="btn ghost" onClick={() => window.print()}>Print / PDF</button>
+    </div>
   </>;
+}
+
+function PeopleBox({ signId }: any) {
+  const [people, setPeople] = useState<any[]>(() => JSON.parse(localStorage.getItem('mmn-people') || '[]'));
+  const [nm, setNm] = useState(''); const [bd, setBd] = useState('');
+  const add = () => { if (!nm || !bd) return; const next = [...people, { nm, bd }]; setPeople(next); localStorage.setItem('mmn-people', JSON.stringify(next)); setNm(''); };
+  return <div className="card"><h2><Heart size={20} /> မိသားစု / မိတ်ဆွေ Profile</h2>
+    <input placeholder="အမည်" value={nm} onChange={(e) => setNm(e.target.value)} />
+    <input type="date" value={bd} onChange={(e) => setBd(e.target.value)} />
+    <button className="btn gold" onClick={add}>ထည့်ရန်</button>
+    {people.map((x, i) => { const sid = daySignId(x.bd); return <p key={i}><b>{x.nm}</b> — {signById(sid).name} • သင်နှင့် တိုက်ဆိုင်မှု <b>{compatibility(signId, sid).percent}%</b></p>; })}
+  </div>;
 }
 
 function Pro({ code, isPro, turso, name }: any) {
