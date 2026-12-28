@@ -78,3 +78,28 @@ describe('real astro calculations', () => {
     expect(astroDays('2026-12-28').some((a) => a.name.includes('နဂါးခေါင်းလှည့်'))).toBe(true);
   });
 });
+
+import { planetPositions, ascendant, sunTimes, rahuKalam, numerologyCycles, biorhythm, luckyCalendar, upcomingFullMoons } from './extra';
+describe('extra calculations', () => {
+  it('planet positions 8 with signs', () => {
+    const p = planetPositions(new Date('2026-12-28T12:00:00'));
+    expect(p.length).toBe(8);
+    expect(p[0].sign).toBe('မကာရ'); // Sun late Dec = Capricorn
+  });
+  it('ascendant + sun times + rahu kalam sane', () => {
+    expect(ascendant(new Date('1990-06-15T08:00:00')).sign.length).toBeGreaterThan(0);
+    const st = sunTimes(new Date('2026-12-28'));
+    expect(st.sunrise < st.sunset).toBe(true);
+    const rk = rahuKalam(new Date('2026-12-28'));
+    expect(rk.from < rk.to).toBe(true);
+  });
+  it('numerology cycles + biorhythm + calendar + full moons', () => {
+    const n = numerologyCycles('1990-06-15', new Date('2026-12-28'));
+    expect(n.lifePath).toBe(4); // 1+9+9+0+0+6+1+5=31->4
+    expect(n.pinnacles.length).toBe(4);
+    const b = biorhythm('1990-06-15', new Date('2026-12-28'));
+    expect(Math.abs(b.physical)).toBeLessThanOrEqual(100);
+    expect(luckyCalendar(2026, 11).length).toBe(31);
+    expect(upcomingFullMoons(3).length).toBe(3);
+  });
+});

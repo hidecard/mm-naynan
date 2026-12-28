@@ -8,6 +8,7 @@ import {
 import { KPAY_NUMBER, TELEGRAM, PRO_PRICE, deviceCode, apiSaveProfile, apiSubmitPayment, apiMyPayments, apiHealth } from './api';
 import Admin from './Admin';
 import { astroDays, nakhat, planetaryPeriods, moonPhase, myanmarParts, auspiciousReal } from './astro';
+import { planetPositions, ascendant, sunTimes, rahuKalam, numerologyCycles, nameNumbers, biorhythm, luckyCalendar, upcomingFullMoons, PLANET_MANTRA, tatyout, tithiNakshatra, planetaryHour, loShu, kuaNumber, FORTUNE_STICKS, DHAMMA_QUOTES, MOLE_OMENS, TWITCH_OMENS, dreamNumbers, MYANMAR_HOLIDAYS } from './extra';
 import {
   Home, Sparkles, Clover, Flame, Hash, Heart, Star, Layers, MoonStar, Crown, Lock as LockIcon, Camera,
   Check, X, Palette, Compass, Gem, Flower2, Clock, Phone, Car, Building2, Baby, CalendarDays,
@@ -173,6 +174,21 @@ export default function App() {
             </p>
           ))}
         </div>
+        <div className="card">
+          <h2><Sun size={20} /> ဒီနေ့ အချိန်ဇယား (ရန်ကုန်)</h2>
+          <p>နေထွက် <b>{sunTimes().sunrise}</b> • နေမွန်း <b>{sunTimes().noon}</b> • နေဝင် <b>{sunTimes().sunset}</b></p>
+          <p className="bad">ရာဟုကာလ (ရှောင်ရန်) — <b>{rahuKalam().from} – {rahuKalam().to}</b></p>
+          <p>တီထိ {tithiNakshatra().paksha} {tithiNakshatra().tithi} • နက္ခတ် <b>{tithiNakshatra().nakshatra}</b> ပါဒ {tithiNakshatra().pada} • လက်ရှိဂြိုဟ်အချိန် (Hora) <b>{planetaryHour().planet}</b></p>
+          <p className="muted">ဓမ္မစာစု — {DHAMMA_QUOTES[Math.abs([...today].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 3)) % DHAMMA_QUOTES.length]}</p>
+          <p>ယနေ့ ဂြိုဟ်တည်နေရာ — {planetPositions().map((x) => `${x.name.split(' ')[0]} ${x.sign}`).join(' • ')}</p>
+        </div>
+        {(() => { const c = TAROT[Math.abs([...today].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7)) % 78]; return (
+          <div className="card" style={{ textAlign: 'center' }}>
+            <h2><Layers size={20} /> ဒီနေ့ တာရော့ကတ်</h2>
+            <img className="tarotimg" src={c.img} alt={c.name} loading="lazy" />
+            <p><b>{c.mm}</b> — {c.name}</p><p>{c.text}</p>
+            <button className="btn" onClick={() => setTab('tarot')}>တာရော့ ထပ်ဆွဲရန်</button>
+          </div>); })()}
         <div className="featuregrid">
           {[
             ['trad', IMG.bagan, 'မဟာဘုတ် + ဂြိုဟ်စီး', 'မြန်မာသက္ကရာဇ် အတိအကျ တွက်ချက်မှု'],
@@ -245,19 +261,24 @@ export default function App() {
 }
 
 function Horo({ signId, Lock }: any) {
-  const [period, setPeriod] = useState<'day' | 'month' | 'year'>('day');
+  const [period, setPeriod] = useState<'day' | 'week' | 'month' | 'year'>('day');
   const [cat, setCat] = useState<Category>('general');
   const now = new Date();
-  const key = period === 'day' ? todayISO() : period === 'month' ? `${now.getFullYear()}-${now.getMonth() + 1}` : `${now.getFullYear()}`;
+  const weekNo = Math.ceil((((now.getTime() - new Date(now.getFullYear(), 0, 1).getTime()) / 86400000) + 1) / 7);
+  const key = period === 'day' ? todayISO() : period === 'week' ? `${now.getFullYear()}-W${weekNo}` : period === 'month' ? `${now.getFullYear()}-${now.getMonth() + 1}` : `${now.getFullYear()}`;
   const r = reading(signId, key, cat);
   const body = <div><Score v={r.score} /><p>{r.text}</p></div>;
   return <div className="card"><h2>ဟောစာတမ်း</h2>
-    <div>{(['day', 'month', 'year'] as const).map((p) => (
+    <div>{(['day', 'week', 'month', 'year'] as const).map((p) => (
       <button key={p} className={'btn ' + (period === p ? 'gold' : 'ghost')} onClick={() => setPeriod(p)}>
-        {p === 'day' ? 'ဒီနေ့' : p === 'month' ? 'ဒီလ / လစဉ်' : 'ဒီနှစ် / နှစ်စဉ် '}
+        {p === 'day' ? 'ဒီနေ့' : p === 'week' ? 'ဒီအပတ်' : p === 'month' ? 'ဒီလ / လစဉ်' : 'ဒီနှစ် / နှစ်စဉ်'}
       </button>))}</div>
     <div>{CATEGORIES.map((c) => (
       <button key={c.id} className={'btn ' + (cat === c.id ? '' : 'ghost')} onClick={() => setCat(c.id)}>{c.label}</button>))}</div>
+    {period === 'year' && <div className="card"><h3>လအလိုက် ကံ Score ({now.getFullYear()})</h3>
+      {Array.from({ length: 12 }, (_, i) => { const r = reading(signId, `${now.getFullYear()}-${i + 1}`, 'general'); return (
+        <p key={i}>လ {i + 1} — <b>{r.score}</b></p>); })}
+    </div>}
     {period === 'year' ? <Lock label="နှစ်စဉ်ဟောစာတမ်း အပြည့်အစုံ">{body}</Lock> : body}
   </div>;
 }
@@ -429,6 +450,8 @@ function TarotTab({ Lock }: any) {
     </div>
     <Lock label="ငါးကတ် / အပြည့်ဟောစာတမ်း">
       <button className="btn" onClick={() => draw(5, 'ငါးကတ် အပြည့်')}>ငါးကတ် အပြည့်ဆွဲ</button>
+      <button className="btn gold" onClick={() => draw(10, 'Celtic Cross')}>Celtic Cross ၁၀ ကတ်</button>
+      <TarotLibrary />
     </Lock>
     {cards.length > 0 && <>
       <h3>{label === 'yesno' ? `မေးခွန်း: ${question || '—'}` : label}</h3>
@@ -458,7 +481,7 @@ function More({ signId, birth, Lock }: any) {
   return <>
     <div className="card"><h2> အိပ်မက်အနက်ဖွင့် Dictionary ({DREAMS.length} လုံး)</h2>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ရှာရန် — ဥပမာ မြွေ၊ ငါး၊ ရွှေ" />
-      {results.map((d) => <p key={d.word}><b>{d.word}</b> — {d.meaning}</p>)}
+      {results.map((d) => <p key={d.word}><b>{d.word}</b> — {d.meaning} <span className="badge">2D {dreamNumbers(d.word).two}</span> <span className="badge">3D {dreamNumbers(d.word).three}</span></p>)}
       {!results.length && <p className="muted">မတွေ့ပါ။ အခြားစာလုံးဖြင့် ရှာကြည့်ပါ။</p>}
     </div>
     <div className="card"><h2> ကလေးအမည် မှည့်ပေးခြင်း</h2>
@@ -518,4 +541,54 @@ function Pro({ code, isPro, turso, name }: any) {
       {turso === false && <p className="muted">မှတ်ချက်: Turso database env မသတ်မှတ်ရသေးပါ (Vercel env: TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, ADMIN_PASSWORD)။</p>}
     </>}
   </div>;
+}
+
+function TarotLibrary() {
+  const [q, setQ] = useState('');
+  const list = TAROT.filter((c) => !q || c.name.toLowerCase().includes(q.toLowerCase()) || c.mm.includes(q));
+  return <div>
+    <h3>တာရော့ကတ် စာကြည့်တိုက် (၇၈ ကတ်)</h3>
+    <input placeholder="ကတ်အမည် ရှာရန်" value={q} onChange={(e) => setQ(e.target.value)} />
+    <div className="grid">{list.slice(0, 24).map((c) => (
+      <div key={c.name} style={{ textAlign: 'center' }}>
+        <img src={c.img} alt={c.name} loading="lazy" style={{ width: '100%', borderRadius: 8 }} />
+        <small><b>{c.mm}</b><br />{c.name}</small>
+      </div>))}
+    </div>
+    {list.length > 24 && <p className="muted">နောက်ထပ် {list.length - 24} ကတ် — ရှာဖွေပြီး ကြည့်ပါ။</p>}
+  </div>;
+}
+
+function FortuneExtras() {
+  const [stick, setStick] = useState<number | null>(null);
+  const [beads, setBeads] = useState(() => Number(localStorage.getItem('mmn-beads') || 0));
+  const [hex, setHex] = useState<string>('');
+  const toss = () => {
+    const lines = Array.from({ length: 6 }, () => {
+      const coins = [0, 1, 2].map(() => (Math.random() < 0.5 ? 2 : 3)).reduce((a, b) => a + b, 0);
+      return coins === 6 ? 'ပြောင်းလဲသော အနှုတ်' : coins === 7 ? 'အပေါင်း' : coins === 8 ? 'အနှုတ်' : 'ပြောင်းလဲသော အပေါင်း';
+    });
+    setHex(lines.map((l, i) => `လိုင်း ${i + 1}: ${l}`).join(' • '));
+  };
+  return <>
+    <div className="card"><h2><Sparkles size={20} /> ကျမ်းစာတုတ် / Fortune Sticks</h2>
+      <button className="btn gold" onClick={() => setStick(Math.floor(Math.random() * FORTUNE_STICKS.length))}>တုတ်ချောင်း ဆွဲရန်</button>
+      {stick !== null && <p>တုတ်နံပါတ် <b>{stick + 1}</b> — {FORTUNE_STICKS[stick]}</p>}
+      <h3>I Ching အကြွေစေ့ ပစ်ရန်</h3>
+      <button className="btn" onClick={toss}>အကြွေစေ့ ၃ စေ့ × ၆ ကြိမ် ပစ်ရန်</button>
+      {hex && <p>{hex}</p>}
+    </div>
+    <div className="card"><h2><Heart size={20} /> ပုတီး ၁၀၈ လုံး Counter</h2>
+      <p className="big">{beads % 108} / 108</p>
+      <p className="muted">ပြီးသောအပတ် {Math.floor(beads / 108)}</p>
+      <button className="btn gold" onClick={() => { const n = beads + 1; setBeads(n); localStorage.setItem('mmn-beads', String(n)); }}>တစ်လုံး စိပ်ရန်</button>
+      <button className="btn ghost" onClick={() => { setBeads(0); localStorage.setItem('mmn-beads', '0'); }}>Reset</button>
+    </div>
+    <div className="card"><h2><Star size={20} /> နိမိတ်များ</h2>
+      <h3>မှဲ့နေရာ အဟော</h3>
+      {MOLE_OMENS.map(([a, b]) => <p key={a}><b>{a}</b> — {b}</p>)}
+      <h3>အသားလှုပ် နိမိတ်</h3>
+      {TWITCH_OMENS.map(([a, b]) => <p key={a}><b>{a}</b> — {b}</p>)}
+    </div>
+  </>;
 }
