@@ -4,6 +4,8 @@ Myanmar astrology web app: birth-weekday horoscope, Mahabote, numerology, compat
 zodiac, tarot, dream dictionary — with a paid **Pro** version and an **Admin dashboard**
 for managing KPay payments.
 
+**Live:** https://mm-naynan.vercel.app (v1.7)
+
 **Stack:** React 19 + Vite + TypeScript • Turso (libSQL) via Vercel serverless API • Vercel hosting
 
 ## Features (59)
@@ -33,6 +35,16 @@ Life Path Number၊ အိမ်နံပါတ်၊ ကားနံပါတ�
 အသက်တွက်၊ Profile သိမ်းပြီး Auto ပြခြင်း
 
 **Share** — ဟောစာတမ်းပုံ၊ ဖုန်းနံပါတ် Score ပုံ၊ စုံတွဲ % ပုံ Download/Share (canvas PNG)
+
+## Changelog
+
+- **v1.7** — declutter
+- **v1.6** — phone reachable
+- **v1.5** — UI polish
+- **v1.4** — calendar, people, journal, wallpaper
+- **v1.3** — deeper readings
+- **v1.2** — competitor parity + PWA
+- **v1.1** — icons, real tarot/astro, SEO
 
 ## Pro + Payment + Admin
 
