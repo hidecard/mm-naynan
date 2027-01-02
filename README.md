@@ -48,7 +48,7 @@ Life Path Number၊ အိမ်နံပါတ်၊ ကားနံပါတ�
 
 ## Pro + Payment + Admin
 
-- **Pro Lifetime: 19,000 MMK** — KPay **09446941632** သို့ လွှဲပြီး Telegram
+- **Pro Lifetime: 19,000 MMK (proposed — not yet confirmed)** — KPay **09446941632** သို့ လွှဲပြီး Telegram
   [@hidecard1](https://t.me/hidecard1) သို့ screenshot + Device Code ပို့ပါ။
 - App ထဲတွင် Payment Claim တင်လျှင် Turso `payments` table တွင် `pending` အဖြစ် သိမ်းသည်။
 - **Admin dashboard:** `/admin` — payment စာရင်း၊ Approve → Pro ပွင့်၊ Reject၊
